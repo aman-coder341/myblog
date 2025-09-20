@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Blog Post</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Global Reset ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      background: #f9fafb;
+      color: #1a1a1a;
+      line-height: 1.8;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.4s ease;
+    }
+
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      font-size: 1rem;
+      padding-bottom: 4px;
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    nav ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: #dbeafe;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== Dark Mode Toggle Button ===== */
+    .theme-toggle {
+      background: #fff;
+      color: #1d4ed8;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      background: #dbeafe;
+      transform: scale(1.05);
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 25px;
+      transition: background 0.4s ease;
+    }
+
+    /* ===== Main Article ===== */
+    article {
+      background: #fff;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease, color 0.4s ease;
+    }
+
+    article:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+    }
+
+    article header {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    article header h2 {
+      font-size: 2.2rem;
+      color: #111;
+      margin-bottom: 12px;
+      font-weight: 700;
+      transition: color 0.4s ease;
+    }
+
+    article header p {
+      font-size: 0.95rem;
+      color: #555;
+      transition: color 0.4s ease;
+    }
+
+    article header span {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    h3 {
+      margin-top: 30px;
+      margin-bottom: 14px;
+      color: #2563eb;
+      font-size: 1.5rem;
+      position: relative;
+    }
+
+    h3::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: #2563eb;
+      margin-top: 5px;
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    figure {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    figure img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      transition: transform 0.4s ease;
+    }
+
+    figure img:hover {
+      transform: scale(1.03);
+    }
+
+    figcaption {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    ul {
+      margin: 12px 0 20px 25px;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    ul li::before {
+      content: "✔";
+      color: #2563eb;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 25px;
+      text-align: right;
+    }
+
+    a.read-more {
+      display: inline-block;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #fff;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: 0.3s ease;
+    }
+
+    a.read-more:hover {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Sidebar ===== */
+    aside {
+      background: #fff;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      height: fit-content;
+      transition: transform 0.3s ease, background 0.4s ease, color 0.4s ease;
+    }
+
+    aside:hover {
+      transform: translateY(-3px);
+    }
+
+    aside h3 {
+      color: #111;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-section {
+      margin-bottom: 30px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 7px 14px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .tag:hover {
+      background: #2563eb;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* ===== Dark Mode Styles ===== */
+    body.dark-mode {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode nav {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    body.dark-mode article,
+    body.dark-mode aside {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    body.dark-mode h3,
+    body.dark-mode article header h2 {
+      color: #60a5fa;
+    }
+
+    body.dark-mode ul li::before {
+      color: #60a5fa;
+    }
+
+    body.dark-mode .tag {
+      background: #334155;
+      color: #60a5fa;
+    }
+
+    body.dark-mode .tag:hover {
+      background: #60a5fa;
+      color: #fff;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      article header h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav>
+    <h1>MyBlog</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Articles</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Layout (Main + Sidebar) ===== -->
+  <div class="container">
+
+    <!-- ===== Main Blog Article ===== -->
+    <article>
+      <header>
+        <h2>The Journey of Web Development</h2>
+        <p><time datetime="2025-09-10">September 10, 2025</time> | By <span>Mohammad Aman</span></p>
+      </header>
+
+      <section>
+        <h3>Introduction</h3>
+        <p>Web development has evolved rapidly over the past few decades. From simple static pages to complex, interactive web applications, the journey has been transformative and continues to shape the digital world we live in today.</p>
+      </section>
+
+      <figure>
+        <img src="1.png" alt="Web development illustration">
+        <figcaption>Figure 1: Growth of web technologies.</figcaption>
+      </figure>
+
+      <section>
+        <h3>Main Content</h3>
+        <p>Here are some key milestones in web development:</p>
+        <ul>
+          <li><strong>1991:</strong> The birth of the World Wide Web by Tim Berners-Lee.</li>
+          <li><strong>1995:</strong> Introduction of JavaScript, enabling interactivity.</li>
+          <li><strong>2004:</strong> Rise of Web 2.0 with user-generated content.</li>
+          <li><strong>2010s:</strong> Mobile-first design and responsive layouts.</li>
+          <li><strong>Today:</strong> AI, Web3, and real-time applications.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Conclusion</h3>
+        <p>The web will continue to evolve with emerging technologies. Developers must adapt and embrace these changes to build more engaging, accessible, and secure experiences for users worldwide.</p>
+      </section>
+
+      <footer>
+        <a href="#" class="read-more">Read More</a>
+      </footer>
+    </article>
+
+    <!-- ===== Sidebar ===== -->
+    <aside>
+      <h3>Popular Tags</h3>
+      <div class="tags">
+        <span class="tag">Web Dev</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Frontend</span>
+        <span class="tag">AI</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const button = document.querySelector('.theme-toggle');
+      if (document.body.classList.contains('dark-mode')) {
+        button.textContent = "☀️ Light Mode";
+      } else {
+        button.textContent = "🌙 Dark Mode";
+      }
+    }
+  </script>
+
+</body>
+</html>
